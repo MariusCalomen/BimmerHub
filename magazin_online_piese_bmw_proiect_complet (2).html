@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BimmerHub - BMW Parts Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:linear-gradient(135deg,#000000,#1e3d7b);color:#fff}
+header{background:rgba(17,17,17,0.9);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:15px;box-shadow:0 4px 10px rgba(0,0,0,0.3)}
+.logo{display:flex;align-items:center;font-size:24px;font-weight:700;color:#1e90ff}
+.logo img{height:40px;margin-right:10px}
+nav{display:flex;flex-wrap:wrap}
+nav a{color:#fff;margin:5px 15px;text-decoration:none;font-weight:500}
+.hero{background:rgba(0,0,0,0.6);color:#fff;text-align:center;padding:60px 15px;border-bottom:5px solid #1e90ff;border-radius:15px;margin:20px}
+.container{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;padding:30px}
+.product{background:rgba(255,255,255,0.95);color:#000;padding:20px;border-radius:15px;box-shadow:0 6px 20px rgba(0,0,0,.2);position:relative;overflow:hidden;transition:transform 0.3s}
+.product img{width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:10px;transition:transform 0.3s}
+.product:hover img{transform:scale(1.1)}
+.product:hover{transform:translateY(-5px)}
+.price{color:#1e90ff;font-weight:600;margin-bottom:10px}
+button{background:#1e90ff;color:#fff;border:none;padding:12px;border-radius:8px;width:100%;cursor:pointer;font-weight:600;transition:background 0.3s}
+button:hover{background:#0d6efd}
+footer{background:rgba(17,17,17,0.9);color:#fff;text-align:center;padding:20px;margin-top:30px}
+#cartBox{position:fixed;right:0;top:0;width:100%;max-width:360px;height:100%;background:#fff;padding:20px;display:none;overflow:auto;box-shadow:-5px 0 20px rgba(0,0,0,.3);z-index:1000;color:#000}
+.checkout{margin-top:20px}
+input, textarea{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:6px}
+.review{color:gold;margin-bottom:8px}
+.login-box,.contact-box,.download-box,.description-box{max-width:500px;margin:30px auto;padding:25px;background:rgba(255,255,255,0.95);border-radius:15px;box-shadow:0 6px 20px rgba(0,0,0,.2);color:#000;text-align:center}
+.login-box h2,.contact-box h2,.download-box h2,.description-box h2{text-align:center;margin-bottom:20px}
+.download-box a{display:inline-block;margin:10px;padding:12px 20px;background:#1e90ff;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;transition:background 0.3s}
+.download-box a:hover{background:#0d6efd}
+@media(max-width:600px){header{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/44/BMW.svg" alt="BMW Logo">
+BimmerHub
+</div>
+<nav>
+<a href="#">Home</a>
+<a href="#products">Products</a>
+<a href="#login">Login</a>
+<a href="#contact">Contact</a>
+<a href="#downloads">Download App</a>
+<a href="#checkout">Checkout</a>
+</nav>
+<div onclick="toggleCart()">🛒 (<span id="cartCount">0</span>)</div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+<h1>BMW Parts Store (.ro)</h1>
+<p>Premium quality parts for Android, iOS, and Windows devices</p>
+</section>
+
+<!-- Description Section -->
+<section class="description-box">
+<h2>About BimmerHub</h2>
+<p>BimmerHub is your premier online store for authentic BMW auto parts. We specialize in delivering high-quality components, from air filters and brake pads to engine oil and suspension systems. Our goal is to provide BMW enthusiasts and car owners with reliable, premium products that ensure optimal performance and safety. Whether you're upgrading, maintaining, or repairing your BMW, BimmerHub offers expert-selected parts, real product images, and detailed descriptions to help you make the right choice. Shop with confidence and enjoy seamless checkout and app support on Android, iOS, and Windows.</p>
+</section>
+
+<!-- Products Section -->
+<section id="products" class="container"></section>
+
+<!-- Login Section -->
+<section id="login" class="login-box">
+<h2>Login</h2>
+<input type="text" placeholder="Username" id="username">
+<input type="password" placeholder="Password" id="password">
+<button onclick="loginUser()">Login</button>
+<p id="loginMessage" style="color:red;text-align:center;margin-top:10px"></p>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact-box">
+<h2>Contact Us</h2>
+<p>If you have any questions, need help with your order, or want advice on BMW parts, our support team is here for you. Fill out the form below and we will respond as quickly as possible.</p>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea placeholder="Your Message" rows="5"></textarea>
+<button onclick="sendContact()">Send Message</button>
+<p id="contactMessage" style="color:green;text-align:center;margin-top:10px"></p>
+</section>
+
+<!-- Download Section -->
+<section id="downloads" class="download-box">
+<h2>Download Our App</h2>
+<a href="#" onclick="alert('Download for Android (demo)')">Download for Android</a>
+<a href="#" onclick="alert('Download for iOS (demo)')">Download for iOS</a>
+<a href="#" onclick="alert('Download for Windows (demo)')">Download for Windows</a>
+</section>
+
+<footer>© 2026 BimmerHub (.ro)</footer>
+
+<!-- Cart Section -->
+<div id="cartBox">
+<h2>Your Cart</h2>
+<ul id="cartItems"></ul>
+<h3>Total: <span id="total">0</span> €</h3>
+<div class="checkout">
+<h3>Checkout</h3>
+<input placeholder="Full Name">
+<input placeholder="Card Number">
+<input placeholder="Expiry Date">
+<input placeholder="CVV">
+<button onclick="payNow()">Pay Now</button>
+</div>
+</div>
+
+<script>
+const products=[
+{name:'BMW Air Filter',price:20,desc:'Engine performance',img:['https://cdn.pixabay.com/photo/2018/03/29/20/55/air-filter-3276037_1280.jpg','https://cdn.pixabay.com/photo/2016/03/27/22/22/car-1282101_1280.jpg'],rating:5},
+{name:'BMW Brake Pads',price:50,desc:'Safe braking',img:['https://cdn.pixabay.com/photo/2017/03/09/10/55/brake-pads-2121477_1280.jpg','https://cdn.pixabay.com/photo/2016/03/27/19/55/brakes-1282053_1280.jpg'],rating:4},
+{name:'BMW Engine Oil',price:36,desc:'Engine protection',img:['https://cdn.pixabay.com/photo/2017/01/18/13/47/motor-oil-1985481_1280.jpg','https://cdn.pixabay.com/photo/2015/12/09/17/29/engine-oil-1088785_1280.jpg'],rating:5},
+{name:'BMW Shock',price:80,desc:'Comfort driving',img:['https://cdn.pixabay.com/photo/2013/07/13/12/18/shock-161876_1280.png','https://cdn.pixabay.com/photo/2014/09/26/09/04/shock-460989_1280.jpg'],rating:4}
+];
+
+let cart=[];
+function renderProducts(){const container=document.getElementById('products');container.innerHTML='';products.forEach((p,i)=>{let stars='';for(let s=0;s<p.rating;s++){stars+='⭐'}container.innerHTML+=`<div class="product" onmouseover="showNextImage(${i})" onmouseout="showFirstImage(${i})"><img id="productImg${i}" src="${p.img[0]}" /><h3>${p.name}</h3><div class="review">${stars}</div><p>${p.desc}</p><p class="price">${p.price} €</p><button onclick="addToCart(${i})">Add to Cart</button></div>`;});}
+function showNextImage(i){document.getElementById(`productImg${i}`).src = products[i].img[1];}
+function showFirstImage(i){document.getElementById(`productImg${i}`).src = products[i].img[0];}
+function addToCart(i){cart.push(products[i]);updateCart();}
+function updateCart(){document.getElementById('cartCount').innerText=cart.length;let total=0;let list='';cart.forEach(item=>{list+=`<li>${item.name} - ${item.price} €</li>`;total+=item.price});document.getElementById('cartItems').innerHTML=list;document.getElementById('total').innerText=total;}
+function toggleCart(){const box=document.getElementById('cartBox');box.style.display=box.style.display==='block'?'none':'block';}
+function payNow(){alert('Payment successful! (demo)');cart=[];updateCart();}
+function loginUser(){const username=document.getElementById('username').value;const password=document.getElementById('password').value;if(username==='admin' && password==='1234'){document.getElementById('loginMessage').style.color='green';document.getElementById('loginMessage').innerText='Login successful!';}else{document.getElementById('loginMessage').style.color='red';document.getElementById('loginMessage').innerText='Invalid credentials';}}
+function sendContact(){document.getElementById('contactMessage').innerText='Message sent! (demo)';}
+renderProducts();
+</script>
+
+</body>
+</html>
